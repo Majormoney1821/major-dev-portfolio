@@ -50,7 +50,7 @@ function Hero() {
             >
               View My Projects
               <span className="transition-transform group-hover:translate-x-1">
-                →
+                
               </span>
             </Link>
 

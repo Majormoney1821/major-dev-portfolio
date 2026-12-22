@@ -2,9 +2,20 @@
 import fashionImage from "../assets/fashion-made.png";
 import taskflowImage from "../assets/taskflow.png";
 import majorImage from "../assets/major.png";
+import stayfinderImage from "../assets/stayfinder.webp";
 
 function Projects() {
   const projects = [
+    {
+      name: "StayFinder",
+      image: stayfinderImage,
+      category: "Property Listing Platform",
+      description:
+        "A home rental platform where users can browse properties, save favourites, request viewings, apply to rent, and connect with landlords or agents.",
+      liveLink: "https://stay-finder-coral.vercel.app/",
+      githubLink: "https://github.com/Majormoney1821/StayFinder",
+      technologies: ["React", "Vite", "Firebase"],
+    },
     {
       name: "Fashion Made",
       image: fashionImage,
@@ -37,6 +48,10 @@ function Projects() {
     },
   ];
 
+  const openProject = (url) => {
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section
       id="projects"
@@ -62,11 +77,29 @@ function Projects() {
 
         {/* Project Cards */}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
           {projects.map((project) => (
             <div
               key={project.name}
-              className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10"
+              role="group"
+              tabIndex={0}
+              aria-label={`${project.name} project card. Press Enter to open the live demo.`}
+              onClick={(event) => {
+                if (event.target.closest("a")) return;
+                openProject(project.liveLink);
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.target === event.currentTarget &&
+                  (event.key === "Enter" || event.key === " ")
+                ) {
+                  event.preventDefault();
+                  openProject(project.liveLink);
+                }
+              }}
+              className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400"
             >
+
               {/* Project Screenshot */}
               <div className="h-48 overflow-hidden bg-slate-800">
                 <img
@@ -78,6 +111,7 @@ function Projects() {
 
               {/* Project Information */}
               <div className="p-7">
+
                 <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-400">
                   {project.category}
                 </p>
@@ -102,31 +136,35 @@ function Projects() {
                   ))}
                 </div>
 
-                {/* Project Links */}
-                <div className="flex flex-wrap gap-4 border-t border-slate-800 pt-5">
+                {/* Project Buttons */}
+                <div className="flex gap-3 border-t border-slate-800 pt-5">
+
+                  {/* Live Demo Button */}
                   <a
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
+                    className="flex flex-1 items-center justify-center rounded-lg bg-cyan-500 px-4 py-3 text-sm font-bold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-400"
                   >
-                    Live Demo ↗
+                    Live Demo 
                   </a>
 
+                  {/* GitHub Button */}
                   <a
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-slate-300 transition hover:text-white"
+                    className="flex flex-1 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
                   >
-                    GitHub ↗
+                    GitHub 
                   </a>
+
                 </div>
               </div>
             </div>
           ))}
-        </div>
 
+        </div>
       </div>
     </section>
   );

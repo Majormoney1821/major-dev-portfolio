@@ -169,7 +169,7 @@ function About() {
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-400"
               >
                 GitHub Profile
-                <span>↗</span>
+                <span>.</span>
               </a>
 
               <a
@@ -177,7 +177,7 @@ function About() {
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
               >
                 Explore My Projects
-                <span>→</span>
+                <span>.</span>
               </a>
 
             </div>

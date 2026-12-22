@@ -107,7 +107,7 @@ function Contact() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-cyan-400"
             >
-              Visit My GitHub Profile ↗
+              Visit My GitHub Profile.
             </a>
           </div>
 
@@ -198,7 +198,7 @@ function Contact() {
                 disabled={isSending}
                 className="w-full rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSending ? "Sending..." : "Send Message →"}
+                {isSending ? "Sending..." : "Send Message"}
               </button>
 
             </form>
